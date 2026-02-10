@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Truzzle - Daily Puzzle Challenge</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <button id="reset-btn" class="header-icon" title="Reset Puzzle">↻</button>
+        <h1 class="header-title">Truzzle</h1>
+        <div class="header-right">
+            <button id="help-btn" class="header-icon" title="Help">?</button>
+            <button id="stats-btn" class="header-icon" title="Statistics">📊</button>
+ 	    <button id="hint-btn" class="header-icon" title="Hint">💡</button>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="puzzle-info">
+            <div class="day-display" id="day-display">Loading...</div>
+            <div class="score-display">Day <span id="day-number">1</span>/365</div>
+        </div>
+
+        <div class="game-container">
+            <div id="grid-container" class="grid-container"></div>
+            
+	    <div class="controls">
+            	<button id="rotate-btn" class="control-btn">
+                	<span class="control-icon">↻</span> Rotate
+            	</button>
+           	 <button id="flip-btn" class="control-btn">
+                	<span class="control-icon">⇄</span> Flip
+            	</button>
+      	    </div>
+
+            <div class="pieces-panel" id="pieces-dock">
+                <h3>Available Pieces</h3>
+                <div id="pieces-list" class="pieces-list"></div>
+            </div>
+        </div>
+
+        
+    </div>
+
+    <div id="help-modal" class="modal hidden">
+        <div class="modal-content">
+            <button class="modal-close" data-modal="help-modal">×</button>
+            <h2>How to Play Truzzle</h2>
+            <div class="help-content">
+                <p><strong>Goal:</strong> Fill the entire grid with all available pieces.</p>
+                
+                <p><strong>Controls:</strong></p>
+                <ul>
+                    <li><strong>Drag pieces</strong> from the dock onto the board</li>
+                    <li><strong>Green highlight</strong> = valid placement</li>
+                    <li><strong>Red highlight</strong> = invalid placement</li>
+                    <li><strong>Drag to dock</strong> to remove a piece</li>
+                    <li>Use <strong>Rotate ↻</strong> and <strong>Flip ⇄</strong> before placing</li>
+                </ul>
+                
+                <p><strong>Daily Difficulty Progression:</strong></p>
+                <ul>
+                    <li><strong>Monday</strong> - Novice</li>
+                    <li><strong>Tuesday</strong> - Apprentice</li>
+                    <li><strong>Wednesday</strong> - Skilled</li>
+                    <li><strong>Thursday</strong> - Expert</li>
+                    <li><strong>Friday</strong> - Advanced</li>
+                    <li><strong>Saturday</strong> - Elite</li>
+                    <li><strong>Sunday</strong> - Master</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="stats-modal" class="modal hidden">
+        <div class="modal-content">
+            <button class="modal-close" data-modal="stats-modal">×</button>
+            <h2>Your Statistics</h2>
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-value" id="total-played">0</div>
+                    <div class="stat-label">Played</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="total-solved">0</div>
+                    <div class="stat-label">Solved</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="current-streak">0</div>
+                    <div class="stat-label">Current Streak</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="max-streak">0</div>
+                    <div class="stat-label">Max Streak</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="victory-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2>🎉 Puzzle Complete!</h2>
+            <p style="margin: 20px 0; font-size: 1.1em; color: #666;">Come back tomorrow for a new puzzle!</p>
+            <button id="close-victory" class="btn btn-primary">Close</button>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>© 2026 Truzzle™ | <a href="privacy.html">Privacy Policy</a> | <a href="terms.html">Terms of Service</a></p>
+    </footer>
+
+    <script src="game.js"></script>
+</body>
+</html>
